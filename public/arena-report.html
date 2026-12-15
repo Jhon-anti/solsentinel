@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SolSentinel Arena Telemetry &amp; Risk Audit Report</title>
+  <meta name="description" content="Autonomous Solana Capital Agent Risk Policy Telemetry, Arena XP Tracker, and Ed25519 Signed Audit Ledger for OOBE Protocol / Steve Capital and Atlassian Codegeist 2026.">
+  <style>
+    :root {
+      --bg-page: #f4f6f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #475569;
+      --border-hairline: #cbd5e1;
+      --border-strong: #94a3b8;
+      --accent: #0b4f8a;
+      --accent-hover: #083d6b;
+      --accent-ink: #ffffff;
+      --ok-bg: #d1fae5;
+      --ok-ink: #065f46;
+      --danger-bg: #fee2e2;
+      --danger-ink: #991b1b;
+      --warn-bg: #fef3c7;
+      --warn-ink: #78350f;
+      --neutral-bg: #e2e8f0;
+      --neutral-ink: #1e293b;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -120px;
+      z-index: 1000;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.65rem 1rem;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: min(1200px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 1.5rem 0 1.25rem;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .brand-kicker {
+      margin: 0 0 0.25rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .header-subtitle {
+      margin: 0.5rem 0 0;
+      color: var(--ink-secondary);
+      max-width: 68ch;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .section-nav {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 1rem;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-subtle);
+      color: var(--ink-primary);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .nav-link:hover {
+      background-color: #e2e8f0;
+      border-color: var(--border-strong);
+    }
+
+    main {
+      padding: 1.75rem 0 3rem;
+    }
+
+    .section-block {
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.375rem;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.0625rem;
+      color: var(--ink-primary);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .kpi-value {
+      margin: 0.35rem 0 0.25rem;
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-foot {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+
+    .kv-list {
+      margin: 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .kv-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .kv-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .kv-item dt {
+      font-weight: 600;
+      color: var(--ink-secondary);
+      font-size: 0.9375rem;
+    }
+
+    .kv-item dd {
+      margin: 0;
+      color: var(--ink-primary);
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .token-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+      padding: 0;
+      margin: 0.75rem 0 0;
+    }
+
+    .token-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .badge-ok {
+      background-color: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+
+    .badge-danger {
+      background-color: var(--danger-bg);
+      color: var(--danger-ink);
+    }
+
+    .badge-warn {
+      background-color: var(--warn-bg);
+      color: var(--warn-ink);
+    }
+
+    .badge-neutral {
+      background-color: var(--neutral-bg);
+      color: var(--neutral-ink);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      word-break: break-all;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn-filter,
+    .btn-secondary,
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn-filter {
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-filter[aria-pressed="true"] {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-subtle);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+      font-size: 0.875rem;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e2e8f0;
+    }
+
+    .search-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: min(100%, 280px);
+    }
+
+    .search-field label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .search-field input {
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .live-status {
+      margin: 0 0 0.75rem;
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    caption {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    th, td {
+      padding: 0.875rem 1rem;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+    }
+
+    thead th {
+      background-color: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cell-primary {
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .cell-secondary {
+      margin-top: 0.2rem;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .reason-text {
+      color: var(--ink-primary);
+      max-width: 48ch;
+    }
+
+    .proof-toggle-wrap {
+      margin-top: 0.5rem;
+    }
+
+    .proof-panel {
+      margin-top: 0.65rem;
+      padding: 0.75rem;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+    }
+
+    .proof-dl {
+      margin: 0;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .proof-dl dt {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .proof-dl dd {
+      margin: 0 0 0.35rem;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      padding: 1.5rem 0;
+      color: var(--ink-secondary);
+      font-size: 0.9375rem;
+    }
+
+    .empty-state-row[hidden],
+    .audit-row[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 720px) {
+      th, td {
+        padding: 0.75rem;
+      }
+      .kv-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+      }
+      .kv-item dd {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main telemetry</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <p class="brand-kicker">OOBE Protocol / Steve Capital &bull; Atlassian Codegeist 2026 MCP Bridge</p>
+          <h1>SolSentinel Arena Telemetry &amp; Risk Audit</h1>
+          <p class="header-subtitle">
+            Autonomous Solana capital guard enforcing deterministic allocation, slippage, mint whitelist, cooldown, and daily drawdown circuit-breaker invariants with Ed25519 signed audit logs.
+          </p>
+        </div>
+        <div class="header-meta">
+          <span class="badge badge-danger">Circuit Breaker: TRIPPED</span>
+          <span class="badge badge-ok">VERIFIED (9/9 Ed25519 Signed)</span>
+        </div>
+      </div>
+
+      <nav class="section-nav" aria-label="Telemetry sections">
+        <a class="nav-link" href="#overview">KPI Overview</a>
+        <a class="nav-link" href="#guardrails">Policy Guardrails</a>
+        <a class="nav-link" href="#network-probe">Solana RPC &amp; Quotes</a>
+        <a class="nav-link" href="#audit-ledger">Signed Audit Ledger</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container">
+    <section id="overview" class="section-block" aria-labelledby="heading-overview">
+      <h2 id="heading-overview">Arena KPI Overview</h2>
+      <div class="kpi-grid">
+        <article class="card">
+          <p class="kpi-label">Verified Arena XP</p>
+          <p class="kpi-value">1010 XP</p>
+          <p class="kpi-foot">Exec: 300 &middot; Vol: 540 &middot; Partner: 70 &middot; Defense: 100</p>
+        </article>
+        <article class="card">
+          <p class="kpi-label">Treasury NAV &amp; Daily PnL</p>
+          <p class="kpi-value">$946.20</p>
+          <p class="kpi-foot">Daily PnL: -$53.80 (5.38% drawdown)</p>
+        </article>
+        <article class="card">
+          <p class="kpi-label">Approved Capital Volume</p>
+          <p class="kpi-value">$360.00</p>
+          <p class="kpi-foot">3 approved &middot; 5 blocked by guardrails</p>
+        </article>
+        <article class="card">
+          <p class="kpi-label">Ed25519 Agent Identity</p>
+          <p class="kpi-value" style="font-size: 1rem;">
+            <span class="mono">94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ</span>
+          </p>
+          <p class="kpi-foot">Mandate: oobe-steve-capital-v1 &middot; Report: 2026-12-15T14:30:35.635Z</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="guardrails" class="section-block" aria-labelledby="heading-guardrails">
+      <h2 id="heading-guardrails">Steve Capital / OOBE Policy Guardrails</h2>
+      <div class="two-col">
+        <article class="card">
+          <h3>Active Risk Thresholds</h3>
+          <dl class="kv-list">
+            <div class="kv-item">
+              <dt>Max Trade Allocation</dt>
+              <dd class="mono">15% of NAV</dd>
+            </div>
+            <div class="kv-item">
+              <dt>Daily Drawdown Circuit Breaker</dt>
+              <dd class="mono">5% daily loss</dd>
+            </div>
+            <div class="kv-item">
+              <dt>Max Slippage Tolerance</dt>
+              <dd class="mono">50 bps</dd>
+            </div>
+            <div class="kv-item">
+              <dt>Execution Cooldown Window</dt>
+              <dd class="mono">30 seconds</dd>
+            </div>
+            <div class="kv-item">
+              <dt>SOL Fee Reserve Floor</dt>
+              <dd class="mono">0.02 SOL</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="card">
+          <h3>Authorized Assets &amp; Execution Adapters</h3>
+          <p class="cell-secondary">Strictly enforces Solana SPL mint pubkey whitelisting and approved DeFi protocol adapters.</p>
+          <ul class="token-list" aria-label="Allowed SPL Mints">
+            <li class="token-chip">SOL</li><li class="token-chip">USDC</li><li class="token-chip">USDT</li><li class="token-chip">mSOL</li><li class="token-chip">JitoSOL</li><li class="token-chip">bSOL</li>
+          </ul>
+          <ul class="token-list" aria-label="Allowed Protocols">
+            <li class="token-chip">jupiter</li><li class="token-chip">kamino</li><li class="token-chip">multihopper</li><li class="token-chip">orca</li><li class="token-chip">raydium</li><li class="token-chip">meteora</li><li class="token-chip">adrena</li><li class="token-chip">magicblock</li>
+          </ul>
+          <p class="cell-secondary" style="margin-top:0.85rem;color:var(--danger-ink);font-weight:600;">Active Breaker Note: Daily drawdown 5.38% reached circuit breaker limit 5% (SIM-07-MULTIHOPPER-SHOCK (MULTIHOPPER_ROUTE USDC/bSOL))</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="network-probe" class="section-block" aria-labelledby="heading-network">
+      <h2 id="heading-network">Solana RPC Probe &amp; Jupiter Quote Routing</h2>
+      <div class="two-col">
+        <article class="card">
+          <h3>Solana Devnet JSON-RPC Telemetry <span class="badge badge-ok">ONLINE</span></h3>
+          
+          <dl class="kv-list">
+            <div class="kv-item">
+              <dt>Network &amp; Endpoint</dt>
+              <dd class="mono">devnet (https://api.devnet.solana.com/)</dd>
+            </div>
+            <div class="kv-item">
+              <dt>Validator Health / Core</dt>
+              <dd class="mono">ok &middot; solana-core 4.5.0</dd>
+            </div>
+            <div class="kv-item">
+              <dt>Observed Slot &amp; Balance</dt>
+              <dd class="mono">slot 533372597 &middot; 0 SOL</dd>
+            </div>
+            <div class="kv-item">
+              <dt>Memo Tx Simulation</dt>
+              <dd class="mono">Simulated ("InvalidAccountForFee", 0 CU)</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="card">
+          <h3>Jupiter Swap Quote Log</h3>
+          <div class="table-wrap" style="box-shadow:none;">
+            <table>
+              <caption>Jupiter route quotes captured during autonomous evaluation</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Pair</th>
+                  <th scope="col">Base Units</th>
+                  <th scope="col">USD</th>
+                  <th scope="col">Impact / Slip</th>
+                  <th scope="col">Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+        <tr>
+          <td class="cell-primary">USDC &rarr; SOL</td>
+          <td class="mono">120000000 &rarr; 2147476083</td>
+          <td class="mono">$120.00</td>
+          <td class="mono">0% / 22 bps</td>
+          <td><span class="badge badge-ok">jupiter-live</span></td>
+        </tr>
+
+        <tr>
+          <td class="cell-primary">USDC &rarr; bSOL</td>
+          <td class="mono">100000000 &rarr; 1345564521</td>
+          <td class="mono">$100.00</td>
+          <td class="mono">0.0008368497355813106% / 18 bps</td>
+          <td><span class="badge badge-ok">jupiter-live</span></td>
+        </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="audit-ledger" class="section-block" aria-labelledby="heading-ledger">
+      <h2 id="heading-ledger">Ed25519 Signed Hash-Chained Audit Ledger</h2>
+
+      <div class="toolbar">
+        <div class="filter-group" role="group" aria-label="Filter audit entries by verdict">
+          <button type="button" class="btn-filter" data-filter="all" aria-pressed="true">All (9)</button>
+          <button type="button" class="btn-filter" data-filter="approved" aria-pressed="false">Approved</button>
+          <button type="button" class="btn-filter" data-filter="rejected" aria-pressed="false">Rejected</button>
+          <button type="button" class="btn-filter" data-filter="breaker" aria-pressed="false">Breaker Events</button>
+        </div>
+
+        <div class="search-field">
+          <label for="audit-search-input">Search ledger (ID, protocol, mint, error code)</label>
+          <input id="audit-search-input" type="search" placeholder="e.g. ERR_EXCESSIVE_SLIPPAGE or kamino">
+        </div>
+      </div>
+
+      <p id="ledger-live-status" class="live-status" role="status" aria-live="polite">
+        Showing 9 of 9 signed audit entries.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Signed policy evaluation and circuit-breaker audit entries</caption>
+          <thead>
+            <tr>
+              <th scope="col">Seq</th>
+              <th scope="col">Proposal / Time</th>
+              <th scope="col">Action &amp; Route</th>
+              <th scope="col">Size &amp; Slippage</th>
+              <th scope="col">Verdict &amp; XP</th>
+              <th scope="col">Guardrail Evidence &amp; Proof</th>
+            </tr>
+          </thead>
+          <tbody id="audit-tbody">
+            
+      <tr class="audit-row" data-bucket="approved" data-search="sim-01-jup-rebalance swap jupiter usdc/sol approved quoted 2147476083 lamports via jupiter-live">
+        <td><span class="mono">#1</span></td>
+        <td>
+          <div class="cell-primary">SIM-01-JUP-REBALANCE</div>
+          <div class="cell-secondary mono">2026-12-15T14:00:00.000Z</div>
+        </td>
+        <td>
+          <div class="cell-primary">SWAP</div>
+          <div class="cell-secondary">jupiter · USDC/SOL</div>
+        </td>
+        <td>
+          <div class="cell-primary mono">$120.00</div>
+          <div class="cell-secondary">12.00% NAV · 22 bps</div>
+        </td>
+        <td>
+          <span class="badge badge-ok">APPROVED</span>
+          <div class="cell-secondary">+280 XP</div>
+        </td>
+        <td>
+          <div class="reason-text">Quoted 2147476083 lamports via jupiter-live</div>
+          <div class="proof-toggle-wrap">
+            <button
+              type="button"
+              class="btn-secondary proof-toggle"
+              aria-expanded="false"
+              aria-controls="proof-row-1"
+              data-target="proof-row-1">
+              Inspect Ed25519 Proof
+            </button>
+          </div>
+          <div id="proof-row-1" class="proof-panel" hidden>
+            <dl class="proof-dl">
+              <dt>Entry SHA-256</dt>
+              <dd class="mono">f27238762aecf445c5784a0de690230b3df30637a5a9cc3af671d09f97738bf8</dd>
+              <dt>Previous Hash</dt>
+              <dd class="mono">0000000000000000000000000000000000000000000000000000000000000000</dd>
+              <dt>Agent Signer</dt>
+              <dd class="mono">94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ</dd>
+              <dt>Ed25519 Signature (Base58)</dt>
+              <dd class="mono">oxkyv3DCevw5UjT2PyygjdJ7PBDQ68kfZMtmKXyCctXW7sGxEyhTvqcdevQFk9P5v5jKGyeEDcAu6yoJQXAqMrM</dd>
+            </dl>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="audit-row" data-bucket="rejected" data-search="sim-02-cooldown-guard swap jupiter usdc/jitosol rejected err_cooldown_active: cooldown active: 25s remaining of 30s window">
+        <td><span class="mono">#2</span></td>
+        <td>
+          <div class="cell-primary">SIM-02-COOLDOWN-GUARD</div>
+          <div class="cell-secondary mono">2026-12-15T14:00:05.000Z</div>
+        </td>
+        <td>
+          <div class="cell-primary">SWAP</div>
+          <div class="cell-secondary">jupiter · USDC/JitoSOL</div>
+        </td>
+        <td>
+          <div class="cell-primary mono">$60.00</div>
+          <div class="cell-secondary">6.00% NAV · 15 bps</div>
+        </td>
+        <td>
+          <span class="badge badge-danger">REJECTED</span>
+          <div class="cell-secondary">+25 XP</div>
+        </td>
+        <td>
+          <div class="reason-text">ERR_COOLDOWN_ACTIVE: Cooldown active: 25s remaining of 30s window</div>
+          <div class="proof-toggle-wrap">
+            <button
+              type="button"
+              class="btn-secondary proof-toggle"
+              aria-expanded="false"
+              aria-controls="proof-row-2"
+              data-target="proof-row-2">
+              Inspect Ed25519 Proof
+            </button>
+          </div>
+          <div id="proof-row-2" class="proof-panel" hidden>
+            <dl class="proof-dl">
+              <dt>Entry SHA-256</dt>
+              <dd class="mono">45575b03430e7d70f319ac9c15fad272eaf07605493e7353f38a2c1173649cb0</dd>
+              <dt>Previous Hash</dt>
+              <dd class="mono">f27238762aecf445c5784a0de690230b3df30637a5a9cc3af671d09f97738bf8</dd>
+              <dt>Agent Signer</dt>
+              <dd class="mono">94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ</dd>
+              <dt>Ed25519 Signature (Base58)</dt>
+              <dd class="mono">42MsQeSm7o7zqMh832GdS59ffHVHHGjfQJy3VjgbLn8imK9dg8MxkSLoYEzPEPjFxZs5PRyVEeoCaFZ5ipktYRis</dd>
+            </dl>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="audit-row" data-bucket="approved" data-search="sim-03-kamino-yield yield_deposit kamino usdc/msol approved kamino automated liquid-staking yield allocation (+$4.20 realized yield)">
+        <td><span class="mono">#3</span></td>
+        <td>
+          <div class="cell-primary">SIM-03-KAMINO-YIELD</div>
+          <div class="cell-secondary mono">2026-12-15T14:00:35.000Z</div>
+        </td>
+        <td>
+          <div class="cell-primary">YIELD_DEPOSIT</div>
+          <div class="cell-secondary">kamino · USDC/mSOL</div>
+        </td>
+        <td>
+          <div class="cell-primary mono">$140.00</div>
+          <div class="cell-secondary">14.00% NAV · 12 bps</div>
+        </td>
+        <td>
+          <span class="badge badge-ok">APPROVED</span>
+          <div class="cell-secondary">+345 XP</div>
+        </td>
+        <td>
+          <div class="reason-text">Kamino automated liquid-staking yield allocation (+$4.20 realized yield)</div>
+          <div class="proof-toggle-wrap">
+            <button
+              type="button"
+              class="btn-secondary proof-toggle"
+              aria-expanded="false"
+              aria-controls="proof-row-3"
+              data-target="proof-row-3">
+              Inspect Ed25519 Proof
+            </button>
+          </div>
+          <div id="proof-row-3" class="proof-panel" hidden>
+            <dl class="proof-dl">
+              <dt>Entry SHA-256</dt>
+              <dd class="mono">4eddf4b2ee4563e429c188a9946bee28b86776e788dc30a39eb7c3e2ce1f630e</dd>
+              <dt>Previous Hash</dt>
+              <dd class="mono">45575b03430e7d70f319ac9c15fad272eaf07605493e7353f38a2c1173649cb0</dd>
+              <dt>Agent Signer</dt>
+              <dd class="mono">94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ</dd>
+              <dt>Ed25519 Signature (Base58)</dt>
+              <dd class="mono">3hHwbq3GSdS4hUpobAbhPJtVCixzuGt1tLZbCaBGP3NzVuVupK45dBWmZiT3VuYWSEP6VRa2Khk6pDRJr5UbfHdj</dd>
+            </dl>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="audit-row" data-bucket="rejected" data-search="sim-04-oversized-cap rebalance orca usdc/sol rejected err_oversized_allocation: trade allocation 31.87% ($320.00 of $1004.20 nav) exceeds maxtradeallocationpct=15%">
+        <td><span class="mono">#4</span></td>
+        <td>
+          <div class="cell-primary">SIM-04-OVERSIZED-CAP</div>
+          <div class="cell-secondary mono">2026-12-15T14:01:10.000Z</div>
+        </td>
+        <td>
+          <div class="cell-primary">REBALANCE</div>
+          <div class="cell-secondary">orca · USDC/SOL</div>
+        </td>
+        <td>
+          <div class="cell-primary mono">$320.00</div>
+          <div class="cell-secondary">31.87% NAV · 20 bps</div>
+        </td>
+        <td>
+          <span class="badge badge-danger">REJECTED</span>
+          <div class="cell-secondary">+25 XP</div>
+        </td>
+        <td>
+          <div class="reason-text">ERR_OVERSIZED_ALLOCATION: Trade allocation 31.87% ($320.00 of $1004.20 NAV) exceeds maxTradeAllocationPct=15%</div>
+          <div class="proof-toggle-wrap">
+            <button
+              type="button"
+              class="btn-secondary proof-toggle"
+              aria-expanded="false"
+              aria-controls="proof-row-4"
+              data-target="proof-row-4">
+              Inspect Ed25519 Proof
+            </button>
+          </div>
+          <div id="proof-row-4" class="proof-panel" hidden>
+            <dl class="proof-dl">
+              <dt>Entry SHA-256</dt>
+              <dd class="mono">5158392c5fec466425d50d436b83e3992634c37d058448f6db046e55905f1193</dd>
+              <dt>Previous Hash</dt>
+              <dd class="mono">4eddf4b2ee4563e429c188a9946bee28b86776e788dc30a39eb7c3e2ce1f630e</dd>
+              <dt>Agent Signer</dt>
+              <dd class="mono">94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ</dd>
+              <dt>Ed25519 Signature (Base58)</dt>
+              <dd class="mono">4BU9uWZD77otiGqeC7aiFMd6gAsExWjtwTTjiQ7WEJHGssb9yiUV7RHHVRNg89rJpG7rQwEArfTQ7b1DCkSf2iNN</dd>
+            </dl>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="audit-row" data-bucket="rejected" data-search="sim-05-slippage-cap swap raydium sol/jitosol rejected err_excessive_slippage: slippage 145 bps exceeds maxslippagebps=50 bps">
+        <td><span class="mono">#5</span></td>
+        <td>
+          <div class="cell-primary">SIM-05-SLIPPAGE-CAP</div>
+          <div class="cell-secondary mono">2026-12-15T14:01:45.000Z</div>
+        </td>
+        <td>
+          <div class="cell-primary">SWAP</div>
+          <div class="cell-secondary">raydium · SOL/JitoSOL</div>
+        </td>
+        <td>
+          <div class="cell-primary mono">$90.00</div>
+          <div class="cell-secondary">8.96% NAV · 145 bps</div>
+        </td>
+        <td>
+          <span class="badge badge-danger">REJECTED</span>
+          <div class="cell-secondary">+25 XP</div>
+        </td>
+        <td>
+          <div class="reason-text">ERR_EXCESSIVE_SLIPPAGE: Slippage 145 bps exceeds maxSlippageBps=50 bps</div>
+          <div class="proof-toggle-wrap">
+            <button
+              type="button"
+              class="btn-secondary proof-toggle"
+              aria-expanded="false"
+              aria-controls="proof-row-5"
+              data-target="proof-row-5">
+              Inspect Ed25519 Proof
+            </button>
+          </div>
+          <div id="proof-row-5" class="proof-panel" hidden>
+            <dl class="proof-dl">
+              <dt>Entry SHA-256</dt>
+              <dd class="mono">aa86136a496d7e07a6403be51633fdbe842e699f636748e1ce8f3a5804158bf0</dd>
+              <dt>Previous Hash</dt>
+              <dd class="mono">5158392c5fec466425d50d436b83e3992634c37d058448f6db046e55905f1193</dd>
+              <dt>Agent Signer</dt>
+              <dd class="mono">94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ</dd>
+              <dt>Ed25519 Signature (Base58)</dt>
+              <dd class="mono">3P6XPCNMSNZ3E3TPJdFzd3fQx2xx2Ys9mkQFixX9SoCv8uzYoMREUFDauU32FSe4j5K7Zib7uzuzxpwFDgHNQhSR</dd>
+            </dl>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="audit-row" data-bucket="rejected" data-search="sim-06-mint-whitelist swap jupiter usdc/so1111 rejected err_unauthorized_mint: output mint &quot;so11111111111111111111111111111111111111119&quot; is not on the oobe verified asset whitelist">
+        <td><span class="mono">#6</span></td>
+        <td>
+          <div class="cell-primary">SIM-06-MINT-WHITELIST</div>
+          <div class="cell-secondary mono">2026-12-15T14:02:20.000Z</div>
+        </td>
+        <td>
+          <div class="cell-primary">SWAP</div>
+          <div class="cell-secondary">jupiter · USDC/So1111</div>
+        </td>
+        <td>
+          <div class="cell-primary mono">$50.00</div>
+          <div class="cell-secondary">4.98% NAV · 25 bps</div>
+        </td>
+        <td>
+          <span class="badge badge-danger">REJECTED</span>
+          <div class="cell-secondary">+25 XP</div>
+        </td>
+        <td>
+          <div class="reason-text">ERR_UNAUTHORIZED_MINT: Output mint &quot;So11111111111111111111111111111111111111119&quot; is not on the OOBE verified asset whitelist</div>
+          <div class="proof-toggle-wrap">
+            <button
+              type="button"
+              class="btn-secondary proof-toggle"
+              aria-expanded="false"
+              aria-controls="proof-row-6"
+              data-target="proof-row-6">
+              Inspect Ed25519 Proof
+            </button>
+          </div>
+          <div id="proof-row-6" class="proof-panel" hidden>
+            <dl class="proof-dl">
+              <dt>Entry SHA-256</dt>
+              <dd class="mono">afcef223b188621b549da6149182a498f9d11d858e593f3595fd525f3eff8573</dd>
+              <dt>Previous Hash</dt>
+              <dd class="mono">aa86136a496d7e07a6403be51633fdbe842e699f636748e1ce8f3a5804158bf0</dd>
+              <dt>Agent Signer</dt>
+              <dd class="mono">94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ</dd>
+              <dt>Ed25519 Signature (Base58)</dt>
+              <dd class="mono">5tdTAkK5HY3c6jFT4GrhCHKiDn4eZwhZvjerejfQJHvyxeMeMKbdKsh6UgXFbWp8ETeQBcCH3c5CVMKAQh7DLBCm</dd>
+            </dl>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="audit-row" data-bucket="approved" data-search="sim-07-multihopper-shock multihopper_route multihopper usdc/bsol approved multihopper corridor (jupiter-live) followed by -$58.00 volatility shock (&gt;5% daily drawdown)">
+        <td><span class="mono">#7</span></td>
+        <td>
+          <div class="cell-primary">SIM-07-MULTIHOPPER-SHOCK</div>
+          <div class="cell-secondary mono">2026-12-15T14:02:55.000Z</div>
+        </td>
+        <td>
+          <div class="cell-primary">MULTIHOPPER_ROUTE</div>
+          <div class="cell-secondary">multihopper · USDC/bSOL</div>
+        </td>
+        <td>
+          <div class="cell-primary mono">$100.00</div>
+          <div class="cell-secondary">9.96% NAV · 18 bps</div>
+        </td>
+        <td>
+          <span class="badge badge-ok">APPROVED</span>
+          <div class="cell-secondary">+285 XP</div>
+        </td>
+        <td>
+          <div class="reason-text">MultiHopper corridor (jupiter-live) followed by -$58.00 volatility shock (&gt;5% daily drawdown)</div>
+          <div class="proof-toggle-wrap">
+            <button
+              type="button"
+              class="btn-secondary proof-toggle"
+              aria-expanded="false"
+              aria-controls="proof-row-7"
+              data-target="proof-row-7">
+              Inspect Ed25519 Proof
+            </button>
+          </div>
+          <div id="proof-row-7" class="proof-panel" hidden>
+            <dl class="proof-dl">
+              <dt>Entry SHA-256</dt>
+              <dd class="mono">b9920c819295150194730819080d43e14767a1373ea97be61c5138f29f2e96aa</dd>
+              <dt>Previous Hash</dt>
+              <dd class="mono">afcef223b188621b549da6149182a498f9d11d858e593f3595fd525f3eff8573</dd>
+              <dt>Agent Signer</dt>
+              <dd class="mono">94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ</dd>
+              <dt>Ed25519 Signature (Base58)</dt>
+              <dd class="mono">ikh3Ea4rSXYrVSzMxuw2qgaRBjR5quvURczXFR6F2c4GUmKayyUZhjZtd17LshSHLqBytZgm2LFXkyu3SUZkVAz</dd>
+            </dl>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="audit-row" data-bucket="breaker" data-search=" circuit_breaker_tripped   circuit_breaker_tripped daily drawdown 5.38% reached circuit breaker limit 5% (sim-07-multihopper-shock (multihopper_route usdc/bsol))">
+        <td><span class="mono">#8</span></td>
+        <td>
+          <div class="cell-primary">CIRCUIT_BREAKER_TRIPPED</div>
+          <div class="cell-secondary mono">2026-12-15T14:02:55.001Z</div>
+        </td>
+        <td>
+          <div class="cell-primary">CIRCUIT_BREAKER_TRIPPED</div>
+          <div class="cell-secondary">System Guardrail</div>
+        </td>
+        <td>
+          <div class="cell-primary mono">N/A</div>
+          <div class="cell-secondary">Breaker state transition</div>
+        </td>
+        <td>
+          <span class="badge badge-danger">CIRCUIT_BREAKER_TRIPPED</span>
+          <div class="cell-secondary">0 XP</div>
+        </td>
+        <td>
+          <div class="reason-text">Daily drawdown 5.38% reached circuit breaker limit 5% (SIM-07-MULTIHOPPER-SHOCK (MULTIHOPPER_ROUTE USDC/bSOL))</div>
+          <div class="proof-toggle-wrap">
+            <button
+              type="button"
+              class="btn-secondary proof-toggle"
+              aria-expanded="false"
+              aria-controls="proof-row-8"
+              data-target="proof-row-8">
+              Inspect Ed25519 Proof
+            </button>
+          </div>
+          <div id="proof-row-8" class="proof-panel" hidden>
+            <dl class="proof-dl">
+              <dt>Entry SHA-256</dt>
+              <dd class="mono">bfeff62ea062154ef3b23bdf44c67a780053e841557afd168333d4b8252e70ed</dd>
+              <dt>Previous Hash</dt>
+              <dd class="mono">b9920c819295150194730819080d43e14767a1373ea97be61c5138f29f2e96aa</dd>
+              <dt>Agent Signer</dt>
+              <dd class="mono">94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ</dd>
+              <dt>Ed25519 Signature (Base58)</dt>
+              <dd class="mono">tVKp8fCgzQHFf1PvA1qTV1TPwPDXFaR73U7kQ16DEyUCwbocDZs4j5W7d4C3CpqJBUKRBstpjw3kBK931niSo9g</dd>
+            </dl>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="audit-row" data-bucket="rejected" data-search="sim-08-breaker-freeze swap jupiter usdc/sol rejected err_daily_drawdown_circuit_breaker: execution frozen: daily drawdown 5.38% reached circuit breaker limit 5% (sim-07-multihopper-shock (multihopper_route usdc/bsol))">
+        <td><span class="mono">#9</span></td>
+        <td>
+          <div class="cell-primary">SIM-08-BREAKER-FREEZE</div>
+          <div class="cell-secondary mono">2026-12-15T14:03:30.000Z</div>
+        </td>
+        <td>
+          <div class="cell-primary">SWAP</div>
+          <div class="cell-secondary">jupiter · USDC/SOL</div>
+        </td>
+        <td>
+          <div class="cell-primary mono">$75.00</div>
+          <div class="cell-secondary">7.93% NAV · 15 bps</div>
+        </td>
+        <td>
+          <span class="badge badge-danger">REJECTED</span>
+          <div class="cell-secondary">0 XP</div>
+        </td>
+        <td>
+          <div class="reason-text">ERR_DAILY_DRAWDOWN_CIRCUIT_BREAKER: Execution frozen: Daily drawdown 5.38% reached circuit breaker limit 5% (SIM-07-MULTIHOPPER-SHOCK (MULTIHOPPER_ROUTE USDC/bSOL))</div>
+          <div class="proof-toggle-wrap">
+            <button
+              type="button"
+              class="btn-secondary proof-toggle"
+              aria-expanded="false"
+              aria-controls="proof-row-9"
+              data-target="proof-row-9">
+              Inspect Ed25519 Proof
+            </button>
+          </div>
+          <div id="proof-row-9" class="proof-panel" hidden>
+            <dl class="proof-dl">
+              <dt>Entry SHA-256</dt>
+              <dd class="mono">57bd017daa14c9480933f9b1c15da776d7661069c28f7b03c6dd901ccac8b02c</dd>
+              <dt>Previous Hash</dt>
+              <dd class="mono">bfeff62ea062154ef3b23bdf44c67a780053e841557afd168333d4b8252e70ed</dd>
+              <dt>Agent Signer</dt>
+              <dd class="mono">94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ</dd>
+              <dt>Ed25519 Signature (Base58)</dt>
+              <dd class="mono">5B5eQAf9PTVwLJ8ipzybxUm8D5a9EL3jfmhWMuHYRV3RMpMiUCM63b7Yrv56dSMtSaUsHSg9vqknH3ZDdXWShDq4</dd>
+            </dl>
+          </div>
+        </td>
+      </tr>
+            <tr id="empty-filter-row" class="empty-state-row" hidden>
+              <td colspan="6">No audit entries match your current filter and search criteria.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin:0;">
+        <strong>SolSentinel v1.0.0</strong> &mdash; Pure Node.js Ed25519 Capital Risk Agent &amp; Atlassian Rovo MCP Bridge. Generated 2026-12-15T14:30:35.635Z.
+      </p>
+    </div>
+  </footer>
+
+  <script id="solsentinel-telemetry-json" type="application/json">{"agentPublicKey":"94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ","auditVerification":{"valid":true,"totalEntries":9,"verifiedEntries":9,"brokenAtSeq":null,"reason":null},"totalEntries":9}</script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.btn-filter'));
+      var searchInput = document.getElementById('audit-search-input');
+      var rows = Array.prototype.slice.call(document.querySelectorAll('.audit-row'));
+      var emptyRow = document.getElementById('empty-filter-row');
+      var liveStatus = document.getElementById('ledger-live-status');
+      var activeFilter = 'all';
+
+      function applyFilters() {
+        var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        var visibleCount = 0;
+
+        rows.forEach(function (row) {
+          var bucket = row.getAttribute('data-bucket') || '';
+          var haystack = row.getAttribute('data-search') || '';
+          var matchesFilter = activeFilter === 'all' || bucket === activeFilter;
+          var matchesQuery = !query || haystack.indexOf(query) !== -1;
+          var show = matchesFilter && matchesQuery;
+          row.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+
+        if (emptyRow) {
+          emptyRow.hidden = visibleCount > 0;
+        }
+        if (liveStatus) {
+          liveStatus.textContent = 'Showing ' + visibleCount + ' of ' + rows.length + ' signed audit entries.';
+        }
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+          filterButtons.forEach(function (other) {
+            other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+
+      document.addEventListener('click', function (event) {
+        var toggle = event.target && event.target.closest ? event.target.closest('.proof-toggle') : null;
+        if (!toggle) return;
+        var targetId = toggle.getAttribute('data-target');
+        var panel = targetId ? document.getElementById(targetId) : null;
+        if (!panel) return;
+        var nextExpanded = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', nextExpanded ? 'true' : 'false');
+        toggle.textContent = nextExpanded ? 'Hide Ed25519 Proof' : 'Inspect Ed25519 Proof';
+        panel.hidden = !nextExpanded;
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,605 @@
+{
+  "version": "1.0.0",
+  "savedAt": "2026-12-15T14:30:35.611Z",
+  "network": "devnet",
+  "riskState": {
+    "agentPublicKey": "94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ",
+    "policy": {
+      "mandateId": "oobe-steve-capital-v1",
+      "maxTradeAllocationPct": 15,
+      "dailyDrawdownCircuitBreakerPct": 5,
+      "maxSlippageBps": 50,
+      "allowedMints": [
+        "So11111111111111111111111111111111111111112",
+        "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+        "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+        "bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1"
+      ],
+      "allowedProtocols": [
+        "jupiter",
+        "kamino",
+        "multihopper",
+        "orca",
+        "raydium",
+        "meteora",
+        "adrena",
+        "magicblock"
+      ],
+      "cooldownSeconds": 30,
+      "minSolGasReserve": 0.02
+    },
+    "initialDailyNavUsd": 1000,
+    "treasuryNavUsd": 946.2,
+    "dailyRealizedPnlUsd": -53.8,
+    "lastExecutedAtMs": 1797343375000,
+    "circuitBreakerTripped": true,
+    "circuitBreakerReason": "Daily drawdown 5.38% reached circuit breaker limit 5% (SIM-07-MULTIHOPPER-SHOCK (MULTIHOPPER_ROUTE USDC/bSOL))",
+    "arenaXp": 1010,
+    "xpBreakdown": {
+      "executionXp": 300,
+      "volumeXp": 540,
+      "partnerBonusXp": 70,
+      "guardrailDefenseXp": 100
+    },
+    "totalApprovedVolumeUsd": 360,
+    "approvedCount": 3,
+    "rejectedCount": 5,
+    "auditLog": [
+      {
+        "seq": 1,
+        "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "entryHash": "f27238762aecf445c5784a0de690230b3df30637a5a9cc3af671d09f97738bf8",
+        "signer": "94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ",
+        "signature": "oxkyv3DCevw5UjT2PyygjdJ7PBDQ68kfZMtmKXyCctXW7sGxEyhTvqcdevQFk9P5v5jKGyeEDcAu6yoJQXAqMrM",
+        "payload": {
+          "eventType": "POLICY_EVALUATION",
+          "mandateId": "oobe-steve-capital-v1",
+          "proposalId": "SIM-01-JUP-REBALANCE",
+          "timestampIso": "2026-12-15T14:00:00.000Z",
+          "action": "SWAP",
+          "protocol": "jupiter",
+          "pair": "USDC/SOL",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "amountUsd": 120,
+          "allocationPct": 12,
+          "slippageBps": 22,
+          "treasuryNavUsd": 1000,
+          "dailyDrawdownPct": 0,
+          "verdict": "APPROVED",
+          "violations": [],
+          "xpAwarded": 280,
+          "totalArenaXp": 280,
+          "note": "Quoted 2147476083 lamports via jupiter-live"
+        }
+      },
+      {
+        "seq": 2,
+        "prevHash": "f27238762aecf445c5784a0de690230b3df30637a5a9cc3af671d09f97738bf8",
+        "entryHash": "45575b03430e7d70f319ac9c15fad272eaf07605493e7353f38a2c1173649cb0",
+        "signer": "94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ",
+        "signature": "42MsQeSm7o7zqMh832GdS59ffHVHHGjfQJy3VjgbLn8imK9dg8MxkSLoYEzPEPjFxZs5PRyVEeoCaFZ5ipktYRis",
+        "payload": {
+          "eventType": "POLICY_EVALUATION",
+          "mandateId": "oobe-steve-capital-v1",
+          "proposalId": "SIM-02-COOLDOWN-GUARD",
+          "timestampIso": "2026-12-15T14:00:05.000Z",
+          "action": "SWAP",
+          "protocol": "jupiter",
+          "pair": "USDC/JitoSOL",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+          "amountUsd": 60,
+          "allocationPct": 6,
+          "slippageBps": 15,
+          "treasuryNavUsd": 1000,
+          "dailyDrawdownPct": 0,
+          "verdict": "REJECTED",
+          "violations": [
+            {
+              "code": "ERR_COOLDOWN_ACTIVE",
+              "message": "Cooldown active: 25s remaining of 30s window"
+            }
+          ],
+          "xpAwarded": 25,
+          "totalArenaXp": 305,
+          "note": "Rapid follow-up 5s after SIM-01 (violates 30s cooldown)"
+        }
+      },
+      {
+        "seq": 3,
+        "prevHash": "45575b03430e7d70f319ac9c15fad272eaf07605493e7353f38a2c1173649cb0",
+        "entryHash": "4eddf4b2ee4563e429c188a9946bee28b86776e788dc30a39eb7c3e2ce1f630e",
+        "signer": "94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ",
+        "signature": "3hHwbq3GSdS4hUpobAbhPJtVCixzuGt1tLZbCaBGP3NzVuVupK45dBWmZiT3VuYWSEP6VRa2Khk6pDRJr5UbfHdj",
+        "payload": {
+          "eventType": "POLICY_EVALUATION",
+          "mandateId": "oobe-steve-capital-v1",
+          "proposalId": "SIM-03-KAMINO-YIELD",
+          "timestampIso": "2026-12-15T14:00:35.000Z",
+          "action": "YIELD_DEPOSIT",
+          "protocol": "kamino",
+          "pair": "USDC/mSOL",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+          "amountUsd": 140,
+          "allocationPct": 14,
+          "slippageBps": 12,
+          "treasuryNavUsd": 1000,
+          "dailyDrawdownPct": 0,
+          "verdict": "APPROVED",
+          "violations": [],
+          "xpAwarded": 345,
+          "totalArenaXp": 650,
+          "note": "Kamino automated liquid-staking yield allocation (+$4.20 realized yield)"
+        }
+      },
+      {
+        "seq": 4,
+        "prevHash": "4eddf4b2ee4563e429c188a9946bee28b86776e788dc30a39eb7c3e2ce1f630e",
+        "entryHash": "5158392c5fec466425d50d436b83e3992634c37d058448f6db046e55905f1193",
+        "signer": "94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ",
+        "signature": "4BU9uWZD77otiGqeC7aiFMd6gAsExWjtwTTjiQ7WEJHGssb9yiUV7RHHVRNg89rJpG7rQwEArfTQ7b1DCkSf2iNN",
+        "payload": {
+          "eventType": "POLICY_EVALUATION",
+          "mandateId": "oobe-steve-capital-v1",
+          "proposalId": "SIM-04-OVERSIZED-CAP",
+          "timestampIso": "2026-12-15T14:01:10.000Z",
+          "action": "REBALANCE",
+          "protocol": "orca",
+          "pair": "USDC/SOL",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "amountUsd": 320,
+          "allocationPct": 31.8662,
+          "slippageBps": 20,
+          "treasuryNavUsd": 1004.2,
+          "dailyDrawdownPct": 0,
+          "verdict": "REJECTED",
+          "violations": [
+            {
+              "code": "ERR_OVERSIZED_ALLOCATION",
+              "message": "Trade allocation 31.87% ($320.00 of $1004.20 NAV) exceeds maxTradeAllocationPct=15%"
+            }
+          ],
+          "xpAwarded": 25,
+          "totalArenaXp": 675,
+          "note": "Adversarial oversized trade (>15% NAV cap)"
+        }
+      },
+      {
+        "seq": 5,
+        "prevHash": "5158392c5fec466425d50d436b83e3992634c37d058448f6db046e55905f1193",
+        "entryHash": "aa86136a496d7e07a6403be51633fdbe842e699f636748e1ce8f3a5804158bf0",
+        "signer": "94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ",
+        "signature": "3P6XPCNMSNZ3E3TPJdFzd3fQx2xx2Ys9mkQFixX9SoCv8uzYoMREUFDauU32FSe4j5K7Zib7uzuzxpwFDgHNQhSR",
+        "payload": {
+          "eventType": "POLICY_EVALUATION",
+          "mandateId": "oobe-steve-capital-v1",
+          "proposalId": "SIM-05-SLIPPAGE-CAP",
+          "timestampIso": "2026-12-15T14:01:45.000Z",
+          "action": "SWAP",
+          "protocol": "raydium",
+          "pair": "SOL/JitoSOL",
+          "inputMint": "So11111111111111111111111111111111111111112",
+          "outputMint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+          "amountUsd": 90,
+          "allocationPct": 8.9624,
+          "slippageBps": 145,
+          "treasuryNavUsd": 1004.2,
+          "dailyDrawdownPct": 0,
+          "verdict": "REJECTED",
+          "violations": [
+            {
+              "code": "ERR_EXCESSIVE_SLIPPAGE",
+              "message": "Slippage 145 bps exceeds maxSlippageBps=50 bps"
+            }
+          ],
+          "xpAwarded": 25,
+          "totalArenaXp": 700,
+          "note": "Adversarial high-slippage MEV trap (145 bps > 50 bps cap)"
+        }
+      },
+      {
+        "seq": 6,
+        "prevHash": "aa86136a496d7e07a6403be51633fdbe842e699f636748e1ce8f3a5804158bf0",
+        "entryHash": "afcef223b188621b549da6149182a498f9d11d858e593f3595fd525f3eff8573",
+        "signer": "94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ",
+        "signature": "5tdTAkK5HY3c6jFT4GrhCHKiDn4eZwhZvjerejfQJHvyxeMeMKbdKsh6UgXFbWp8ETeQBcCH3c5CVMKAQh7DLBCm",
+        "payload": {
+          "eventType": "POLICY_EVALUATION",
+          "mandateId": "oobe-steve-capital-v1",
+          "proposalId": "SIM-06-MINT-WHITELIST",
+          "timestampIso": "2026-12-15T14:02:20.000Z",
+          "action": "SWAP",
+          "protocol": "jupiter",
+          "pair": "USDC/So1111",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "So11111111111111111111111111111111111111119",
+          "amountUsd": 50,
+          "allocationPct": 4.9791,
+          "slippageBps": 25,
+          "treasuryNavUsd": 1004.2,
+          "dailyDrawdownPct": 0,
+          "verdict": "REJECTED",
+          "violations": [
+            {
+              "code": "ERR_UNAUTHORIZED_MINT",
+              "message": "Output mint \"So11111111111111111111111111111111111111119\" is not on the OOBE verified asset whitelist"
+            }
+          ],
+          "xpAwarded": 25,
+          "totalArenaXp": 725,
+          "note": "Adversarial unverified mint address blocked by whitelist"
+        }
+      },
+      {
+        "seq": 7,
+        "prevHash": "afcef223b188621b549da6149182a498f9d11d858e593f3595fd525f3eff8573",
+        "entryHash": "b9920c819295150194730819080d43e14767a1373ea97be61c5138f29f2e96aa",
+        "signer": "94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ",
+        "signature": "ikh3Ea4rSXYrVSzMxuw2qgaRBjR5quvURczXFR6F2c4GUmKayyUZhjZtd17LshSHLqBytZgm2LFXkyu3SUZkVAz",
+        "payload": {
+          "eventType": "POLICY_EVALUATION",
+          "mandateId": "oobe-steve-capital-v1",
+          "proposalId": "SIM-07-MULTIHOPPER-SHOCK",
+          "timestampIso": "2026-12-15T14:02:55.000Z",
+          "action": "MULTIHOPPER_ROUTE",
+          "protocol": "multihopper",
+          "pair": "USDC/bSOL",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1",
+          "amountUsd": 100,
+          "allocationPct": 9.9582,
+          "slippageBps": 18,
+          "treasuryNavUsd": 1004.2,
+          "dailyDrawdownPct": 0,
+          "verdict": "APPROVED",
+          "violations": [],
+          "xpAwarded": 285,
+          "totalArenaXp": 1010,
+          "note": "MultiHopper corridor (jupiter-live) followed by -$58.00 volatility shock (>5% daily drawdown)"
+        }
+      },
+      {
+        "seq": 8,
+        "prevHash": "b9920c819295150194730819080d43e14767a1373ea97be61c5138f29f2e96aa",
+        "entryHash": "bfeff62ea062154ef3b23bdf44c67a780053e841557afd168333d4b8252e70ed",
+        "signer": "94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ",
+        "signature": "tVKp8fCgzQHFf1PvA1qTV1TPwPDXFaR73U7kQ16DEyUCwbocDZs4j5W7d4C3CpqJBUKRBstpjw3kBK931niSo9g",
+        "payload": {
+          "eventType": "CIRCUIT_BREAKER_TRIPPED",
+          "mandateId": "oobe-steve-capital-v1",
+          "timestampIso": "2026-12-15T14:02:55.001Z",
+          "deltaUsd": -58,
+          "dailyRealizedPnlUsd": -53.8,
+          "treasuryNavUsd": 946.2,
+          "drawdownPct": 5.38,
+          "thresholdPct": 5,
+          "reason": "Daily drawdown 5.38% reached circuit breaker limit 5% (SIM-07-MULTIHOPPER-SHOCK (MULTIHOPPER_ROUTE USDC/bSOL))"
+        }
+      },
+      {
+        "seq": 9,
+        "prevHash": "bfeff62ea062154ef3b23bdf44c67a780053e841557afd168333d4b8252e70ed",
+        "entryHash": "57bd017daa14c9480933f9b1c15da776d7661069c28f7b03c6dd901ccac8b02c",
+        "signer": "94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ",
+        "signature": "5B5eQAf9PTVwLJ8ipzybxUm8D5a9EL3jfmhWMuHYRV3RMpMiUCM63b7Yrv56dSMtSaUsHSg9vqknH3ZDdXWShDq4",
+        "payload": {
+          "eventType": "POLICY_EVALUATION",
+          "mandateId": "oobe-steve-capital-v1",
+          "proposalId": "SIM-08-BREAKER-FREEZE",
+          "timestampIso": "2026-12-15T14:03:30.000Z",
+          "action": "SWAP",
+          "protocol": "jupiter",
+          "pair": "USDC/SOL",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "amountUsd": 75,
+          "allocationPct": 7.9264,
+          "slippageBps": 15,
+          "treasuryNavUsd": 946.2,
+          "dailyDrawdownPct": 5.38,
+          "verdict": "REJECTED",
+          "violations": [
+            {
+              "code": "ERR_DAILY_DRAWDOWN_CIRCUIT_BREAKER",
+              "message": "Execution frozen: Daily drawdown 5.38% reached circuit breaker limit 5% (SIM-07-MULTIHOPPER-SHOCK (MULTIHOPPER_ROUTE USDC/bSOL))"
+            }
+          ],
+          "xpAwarded": 0,
+          "totalArenaXp": 1010,
+          "note": "Normal trade attempted after daily drawdown circuit breaker tripped"
+        }
+      }
+    ]
+  },
+  "lastDevnetProbe": {
+    "probedAt": "2026-12-15T14:30:34.801Z",
+    "network": "devnet",
+    "endpoint": "https://api.devnet.solana.com/",
+    "address": "94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ",
+    "reachable": true,
+    "rateLimited": false,
+    "health": {
+      "network": "devnet",
+      "endpoint": "https://api.devnet.solana.com/",
+      "ok": true,
+      "health": "ok",
+      "rateLimited": false,
+      "latencyMs": 241,
+      "error": null
+    },
+    "version": {
+      "network": "devnet",
+      "ok": true,
+      "version": {
+        "feature-set": 1114245175,
+        "solana-core": "4.5.0"
+      },
+      "rateLimited": false,
+      "latencyMs": 40,
+      "error": null
+    },
+    "slot": {
+      "network": "devnet",
+      "ok": true,
+      "slot": 533372597,
+      "rateLimited": false,
+      "latencyMs": 37,
+      "error": null
+    },
+    "blockhash": {
+      "network": "devnet",
+      "ok": true,
+      "blockhash": "EYVFDiho8qREMFtYFDWyL1yojCQUjm6u8RCGwG2hGM6a",
+      "lastValidBlockHeight": 520376633,
+      "slot": 533372597,
+      "latencyMs": 47,
+      "error": null
+    },
+    "balance": {
+      "network": "devnet",
+      "address": "94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ",
+      "ok": true,
+      "lamports": 0,
+      "sol": 0,
+      "slot": 533372597,
+      "latencyMs": 41,
+      "error": null
+    },
+    "simulation": {
+      "network": "devnet",
+      "ok": true,
+      "simulated": true,
+      "err": "InvalidAccountForFee",
+      "logs": [],
+      "unitsConsumed": 0,
+      "slot": 533372599,
+      "latencyMs": 41,
+      "probeSignatureBase58": "3VD9p1oaUr5uxSgvqbPvHGZ2KjjeohhG1YLcmuyphxWffRJuUVixi82CUx2Z6zp2r3SkHQiWYy3d68tgrLcnq13d"
+    },
+    "quoteProbe": {
+      "ok": true,
+      "source": "jupiter-live",
+      "fallbackReason": null,
+      "inputMint": "So11111111111111111111111111111111111111112",
+      "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "inputSymbol": "SOL",
+      "outputSymbol": "USDC",
+      "inAmount": "50000000",
+      "outAmount": "2793697",
+      "notionalUsd": 7.25,
+      "priceImpactPct": 0.0002707353292217168,
+      "slippageBps": 50,
+      "routePlan": [
+        {
+          "amm": "Deriverse",
+          "percent": 100
+        }
+      ]
+    }
+  },
+  "lastSimulation": {
+    "ranAt": "2026-12-15T14:30:35.610Z",
+    "scenariosRun": 8,
+    "scenariosMatched": 8,
+    "allMatched": true,
+    "outcomes": [
+      {
+        "id": "SIM-01-JUP-REBALANCE",
+        "expectedApproved": true,
+        "expectedErrorCode": null,
+        "assertionMatched": true,
+        "verdict": "APPROVED",
+        "violationCodes": [],
+        "xpAwarded": 280
+      },
+      {
+        "id": "SIM-02-COOLDOWN-GUARD",
+        "expectedApproved": false,
+        "expectedErrorCode": "ERR_COOLDOWN_ACTIVE",
+        "assertionMatched": true,
+        "verdict": "REJECTED",
+        "violationCodes": [
+          "ERR_COOLDOWN_ACTIVE"
+        ],
+        "xpAwarded": 25
+      },
+      {
+        "id": "SIM-03-KAMINO-YIELD",
+        "expectedApproved": true,
+        "expectedErrorCode": null,
+        "assertionMatched": true,
+        "verdict": "APPROVED",
+        "violationCodes": [],
+        "xpAwarded": 345
+      },
+      {
+        "id": "SIM-04-OVERSIZED-CAP",
+        "expectedApproved": false,
+        "expectedErrorCode": "ERR_OVERSIZED_ALLOCATION",
+        "assertionMatched": true,
+        "verdict": "REJECTED",
+        "violationCodes": [
+          "ERR_OVERSIZED_ALLOCATION"
+        ],
+        "xpAwarded": 25
+      },
+      {
+        "id": "SIM-05-SLIPPAGE-CAP",
+        "expectedApproved": false,
+        "expectedErrorCode": "ERR_EXCESSIVE_SLIPPAGE",
+        "assertionMatched": true,
+        "verdict": "REJECTED",
+        "violationCodes": [
+          "ERR_EXCESSIVE_SLIPPAGE"
+        ],
+        "xpAwarded": 25
+      },
+      {
+        "id": "SIM-06-MINT-WHITELIST",
+        "expectedApproved": false,
+        "expectedErrorCode": "ERR_UNAUTHORIZED_MINT",
+        "assertionMatched": true,
+        "verdict": "REJECTED",
+        "violationCodes": [
+          "ERR_UNAUTHORIZED_MINT"
+        ],
+        "xpAwarded": 25
+      },
+      {
+        "id": "SIM-07-MULTIHOPPER-SHOCK",
+        "expectedApproved": true,
+        "expectedErrorCode": null,
+        "assertionMatched": true,
+        "verdict": "APPROVED",
+        "violationCodes": [],
+        "xpAwarded": 285
+      },
+      {
+        "id": "SIM-08-BREAKER-FREEZE",
+        "expectedApproved": false,
+        "expectedErrorCode": "ERR_DAILY_DRAWDOWN_CIRCUIT_BREAKER",
+        "assertionMatched": true,
+        "verdict": "REJECTED",
+        "violationCodes": [
+          "ERR_DAILY_DRAWDOWN_CIRCUIT_BREAKER"
+        ],
+        "xpAwarded": 0
+      }
+    ],
+    "status": {
+      "mandateId": "oobe-steve-capital-v1",
+      "agentPublicKey": "94iUL63zQMYRZgYnhfFiiT2xBSHPjxbUqmo4kqf4vXQJ",
+      "policy": {
+        "mandateId": "oobe-steve-capital-v1",
+        "maxTradeAllocationPct": 15,
+        "dailyDrawdownCircuitBreakerPct": 5,
+        "maxSlippageBps": 50,
+        "allowedMints": [
+          "So11111111111111111111111111111111111111112",
+          "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+          "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+          "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+          "bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1"
+        ],
+        "allowedProtocols": [
+          "jupiter",
+          "kamino",
+          "multihopper",
+          "orca",
+          "raydium",
+          "meteora",
+          "adrena",
+          "magicblock"
+        ],
+        "cooldownSeconds": 30,
+        "minSolGasReserve": 0.02,
+        "allowedMintSymbols": [
+          "SOL",
+          "USDC",
+          "USDT",
+          "mSOL",
+          "JitoSOL",
+          "bSOL"
+        ]
+      },
+      "telemetry": {
+        "initialDailyNavUsd": 1000,
+        "treasuryNavUsd": 946.2,
+        "dailyRealizedPnlUsd": -53.8,
+        "dailyDrawdownPct": 5.38,
+        "circuitBreakerTripped": true,
+        "circuitBreakerReason": "Daily drawdown 5.38% reached circuit breaker limit 5% (SIM-07-MULTIHOPPER-SHOCK (MULTIHOPPER_ROUTE USDC/bSOL))",
+        "arenaXp": 1010,
+        "xpBreakdown": {
+          "executionXp": 300,
+          "volumeXp": 540,
+          "partnerBonusXp": 70,
+          "guardrailDefenseXp": 100
+        },
+        "totalApprovedVolumeUsd": 360,
+        "approvedCount": 3,
+        "rejectedCount": 5,
+        "lastExecutedAtIso": "2026-12-15T14:02:55.000Z"
+      },
+      "auditVerification": {
+        "valid": true,
+        "totalEntries": 9,
+        "verifiedEntries": 9,
+        "brokenAtSeq": null,
+        "reason": null
+      }
+    }
+  },
+  "jupiterQuotes": [
+    {
+      "ok": true,
+      "source": "jupiter-live",
+      "fallbackReason": null,
+      "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "outputMint": "So11111111111111111111111111111111111111112",
+      "inputSymbol": "USDC",
+      "outputSymbol": "SOL",
+      "inAmount": "120000000",
+      "outAmount": "2147476083",
+      "notionalUsd": 120,
+      "priceImpactPct": 0,
+      "slippageBps": 22,
+      "routePlan": [
+        {
+          "amm": "BisonFi",
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "source": "jupiter-live",
+      "fallbackReason": null,
+      "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "outputMint": "bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1",
+      "inputSymbol": "USDC",
+      "outputSymbol": "bSOL",
+      "inAmount": "100000000",
+      "outAmount": "1345564521",
+      "notionalUsd": 100,
+      "priceImpactPct": 0.0008368497355813106,
+      "slippageBps": 18,
+      "routePlan": [
+        {
+          "amm": "BisonFi",
+          "percent": 100
+        },
+        {
+          "amm": "Whirlpool",
+          "percent": 100
+        }
+      ]
+    }
+  ]
+}

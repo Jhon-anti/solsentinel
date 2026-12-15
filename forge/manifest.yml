@@ -1,0 +1,189 @@
+modules:
+  jira:projectPage:
+    - key: solsentinel-treasury-guard-page
+      resource: main
+      resolver:
+        function: ui-resolver
+      title: SolSentinel Treasury Guard
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  rovo:agent:
+    - key: solsentinel-rovo-treasury-copilot
+      name: SolSentinel Treasury Guard Copilot
+      description: >
+        Autonomous Solana capital risk copilot and OOBE / Steve Capital policy auditor
+        integrated with Jira Ops, Confluence Audit Briefs, and Atlassian Teamwork Graph.
+      prompt: >
+        You are SolSentinel, a deterministic Solana treasury guardrail and Atlassian Ops
+        audit copilot. Always verify Ed25519 signed audit entries before endorsing execution,
+        flag oversized allocations (>15% NAV), excessive slippage (>50 bps), unauthorized
+        mints, or daily drawdown circuit-breaker trips (>=5%), and generate structured Jira
+        risk tickets or Confluence ADF sign-off briefs when requested.
+      conversationStarters:
+        - Audit a 120 USDC to SOL swap with 22 bps slippage on Jupiter
+        - Check if our Solana Devnet RPC gate is safe to ship
+        - Generate a Jira Ops risk ticket for a daily drawdown circuit breaker trip
+        - Publish a Confluence treasury audit brief for the TREASURY space
+      actions:
+        - audit-solana-treasury-policy
+        - verify-treasury-signature
+        - create-jira-treasury-risk-ticket
+        - generate-confluence-ops-audit-brief
+        - probe-solana-network-guard
+
+  rovo:mcp:
+    - key: solsentinel-mcp-server
+      actions:
+        - audit-solana-treasury-policy
+        - verify-treasury-signature
+        - create-jira-treasury-risk-ticket
+        - generate-confluence-ops-audit-brief
+        - probe-solana-network-guard
+
+  action:
+    - key: audit-solana-treasury-policy
+      name: Audit Solana Treasury Policy
+      function: auditTreasuryPolicyHandler
+      actionVerb: GET
+      description: >
+        Evaluates a Solana trade or yield proposal against OOBE / Steve Capital risk
+        invariants and maps violations to Jira Ops severity.
+      inputs:
+        inputMint:
+          title: Input Mint
+          type: string
+          required: true
+          description: Verified Solana SPL mint address or symbol (e.g. USDC, SOL).
+        outputMint:
+          title: Output Mint
+          type: string
+          required: true
+          description: Verified Solana SPL mint address or symbol.
+        amountUsd:
+          title: Trade Amount (USD)
+          type: number
+          required: true
+          description: Notional trade size in USD.
+        slippageBps:
+          title: Slippage (bps)
+          type: number
+          required: true
+          description: Slippage tolerance in basis points.
+
+    - key: verify-treasury-signature
+      name: Verify Ed25519 Signature & Audit Chain
+      function: verifySignatureHandler
+      actionVerb: GET
+      description: >
+        Cryptographically verifies Ed25519 Solana Base58 detached signatures and
+        SHA-256 hash-chained policy audit logs.
+      inputs:
+        payload:
+          title: Signed Payload
+          type: string
+          required: true
+          description: Canonical payload or entry hash signed by the SolSentinel agent.
+        signature:
+          title: Ed25519 Signature (Base58)
+          type: string
+          required: true
+          description: Detached 64-byte Ed25519 signature encoded in Base58.
+        publicKey:
+          title: Agent Solana Public Key
+          type: string
+          required: true
+          description: Base58 Solana Ed25519 public key.
+
+    - key: create-jira-treasury-risk-ticket
+      name: Create Jira Treasury Risk Ticket Payload
+      function: createJiraRiskTicketHandler
+      actionVerb: POST
+      description: >
+        Creates a Jira Ops / JSM incident payload in Atlassian Document Format (ADF)
+        for a SolSentinel guardrail breach or daily drawdown circuit-breaker trip.
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          required: true
+          description: Target Jira project key (e.g. OPS).
+        incidentTitle:
+          title: Incident Title
+          type: string
+          required: true
+          description: Short description of the guardrail violation.
+
+    - key: generate-confluence-ops-audit-brief
+      name: Generate Confluence Ops Audit Brief
+      function: generateConfluenceBriefHandler
+      actionVerb: POST
+      description: >
+        Generates a Confluence Treasury Risk Audit Brief in Markdown and ADF with
+        Arena XP telemetry and policy thresholds.
+      inputs:
+        spaceKey:
+          title: Confluence Space Key
+          type: string
+          required: true
+          description: Target Confluence space key (e.g. TREASURY).
+        releaseTag:
+          title: Release Tag
+          type: string
+          required: false
+          description: Optional epoch or release identifier.
+
+    - key: probe-solana-network-guard
+      name: Probe Solana Network Guard
+      function: probeNetworkGuardHandler
+      actionVerb: GET
+      description: >
+        Probes Solana RPC health, core version, and slot to return a Jira release
+        gate verdict (SHIP_CONFIDENTLY or HOLD_TREASURY_OPS).
+      inputs:
+        network:
+          title: Solana Network
+          type: string
+          required: false
+          description: devnet, mainnet-beta, or testnet.
+
+  function:
+    - key: ui-resolver
+      handler: index.uiResolver
+    - key: auditTreasuryPolicyHandler
+      handler: index.auditTreasuryPolicyHandler
+    - key: verifySignatureHandler
+      handler: index.verifySignatureHandler
+    - key: createJiraRiskTicketHandler
+      handler: index.createJiraRiskTicketHandler
+    - key: generateConfluenceBriefHandler
+      handler: index.generateConfluenceBriefHandler
+    - key: probeNetworkGuardHandler
+      handler: index.probeNetworkGuardHandler
+
+resources:
+  - key: main
+    path: ../reports
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:confluence-content.all
+    - write:confluence-content
+    - read:chat:rovo
+    - read:graph:issue:jira
+    - read:graph:page:confluence
+  external:
+    fetch:
+      backend:
+        - https://api.devnet.solana.com
+        - https://api.mainnet-beta.solana.com
+
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  rovo:
+    description: >
+      SolSentinel bridges OOBE Protocol / Steve Capital Solana treasury risk controls
+      into Atlassian Rovo Agents, Jira Ops, Confluence Audit Briefs, and MCP clients.

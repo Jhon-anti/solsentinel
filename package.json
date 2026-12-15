@@ -1,0 +1,33 @@
+{
+  "name": "solsentinel",
+  "version": "1.0.0",
+  "description": "Autonomous Solana Capital Guard & Risk Agent (OOBE Protocol / Steve Capital) with Atlassian Rovo MCP Bridge for Codegeist 2026",
+  "type": "commonjs",
+  "main": "src/agent.js",
+  "bin": {
+    "solsentinel": "./bin/solsentinel.js"
+  },
+  "scripts": {
+    "test": "node tests/run-tests.js",
+    "simulate": "node bin/solsentinel.js --simulate --export-report",
+    "probe": "node bin/solsentinel.js --devnet-probe",
+    "status": "node bin/solsentinel.js --status",
+    "mcp": "node src/atlassianMcpBridge.js",
+    "build:forge": "node scripts/bundle-forge.js",
+    "build:pages": "node scripts/build-pages.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "solana",
+    "oobe-protocol",
+    "steve-capital",
+    "autonomous-agent",
+    "mcp",
+    "atlassian-forge",
+    "rovo",
+    "codegeist-2026"
+  ],
+  "license": "MIT"
+}

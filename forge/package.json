@@ -1,0 +1,15 @@
+{
+  "name": "solsentinel-forge",
+  "version": "1.0.0",
+  "description": "Standalone Atlassian Forge Rovo MCP & Jira/Confluence Treasury Guard bundle for SolSentinel",
+  "type": "commonjs",
+  "main": "index.js",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "bundle": "node ../scripts/bundle-forge.js"
+  },
+  "license": "MIT"
+}
