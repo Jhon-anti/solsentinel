@@ -29,23 +29,30 @@ printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion
 
 ---
 
-## Step 2: Deploy to Your Free Atlassian Forge Developer Site (Optional Live Site Demo)
+## Step 2: Live Atlassian Forge Cloud Deployment (`development` & `production` v2.0.0)
 
-1. Sign up for a free Atlassian Developer Cloud site (Jira + Confluence + Rovo enabled) at https://developer.atlassian.com/.
-2. Install Atlassian Forge CLI and deploy from `forge/`:
+**Already Deployed & Installed on Atlassian Forge Cloud:**
+- **Forge App ID:** `ari:cloud:ecosystem::app/695b8c6a-9878-4ce8-9044-a044483c7627`
+- **Developer Space:** `SolSentinel` (`1200992c-be4e-47c3-82d1-734b7e899fb0`)
+- **Environments Deployed (`@forge/cli 16.1.0`, `nodejs22.x`):** `development` & `production` (Version `2.0.0`)
+- **Live Atlassian Cloud Demo Site (Active until `2027-03-16`):** https://one-atlas-pspy.atlassian.net
+  - **Jira (`production` v2, Up-to-date):** Installation ID `e730624e-e95c-448e-961c-70eaa7f010bc`
+  - **Confluence (`production` v2, Up-to-date):** Installation ID `51eb9803-03f3-45b3-9b10-382942a260ae`
+- **Developer Console:** https://developer.atlassian.com/console/myapps/695b8c6a-9878-4ce8-9044-a044483c7627/overview
+- **Installations Monitor:** https://developer.atlassian.com/console/myapps/695b8c6a-9878-4ce8-9044-a044483c7627/monitoring/installations
+- **Judge Sharing / Distribution Link:** https://developer.atlassian.com/console/myapps/695b8c6a-9878-4ce8-9044-a044483c7627/manage/distribution
+
+To re-bundle, lint, deploy, or upgrade onto a Jira / Confluence Cloud site from `mode4_solana_oobe/`:
 
 ```bash
-npm install -g @forge/cli
-forge login
 npm run build:forge
-cd /home/antigravity/alt_execution/mode4_solana_oobe/forge
-forge register
-forge deploy
-forge install --upgrade
+./scripts/deploy-forge.sh --env=production --site=one-atlas-pspy.atlassian.net
+# Or on your Forge demo site:
+./scripts/deploy-forge.sh --env=production --demo-site
 ```
 
-> **Note on Bundling:** `npm run build:forge` (`scripts/bundle-forge.js`) copies `src/*.js` into `forge/src/` so `forge/index.js` (`./src/atlassianMcpBridge`) deploys standalone from `forge/`.
-> **Live Links:** Repo: `https://github.com/Jhon-anti/solsentinel` | Live Telemetry Demo: `https://jhon-anti.github.io/solsentinel/`
+> **Note on Bundling:** `npm run build:forge` (`scripts/bundle-forge.js`) bundles `src/*.js`, `forge/src/index.js`, and `forge/static/*.html` so `forge lint` and `forge deploy` package cleanly standalone from `forge/`.
+> **Live Links:** Repo: `https://github.com/Jhon-anti/solsentinel` | Live Telemetry Demo: `https://jhon-anti.github.io/solsentinel/` | Atlassian Cloud Site: `https://one-atlas-pspy.atlassian.net`
 
 ---
 
@@ -84,8 +91,8 @@ Instead of letting AI agents execute opaque capital movements without engineerin
 
 1. **`audit_solana_treasury_policy` (`GET`)**: Evaluates proposed Solana swaps or yield allocations against deterministic policy invariants (`<=15%` max allocation per trade, `<=50 bps` max slippage, verified SPL mint whitelist, `30s` cooldown, and `>=5%` daily drawdown circuit breaker) and maps breaches to Jira Ops severity (`P0_CRITICAL`, `P1_HIGH`, `NONE`).
 2. **`verify_treasury_signature_and_audit_log` (`GET`)**: Cryptographically verifies Ed25519 Solana Base58 detached signatures and SHA-256 hash-chained audit logs using pure Node.js `crypto`.
-3. **`create_jira_treasury_risk_ticket` (`POST`)**: Generates a Jira Cloud / JSM Incident payload formatted in valid **Atlassian Document Format (ADF)** with Teamwork Graph Confluence runbook links whenever a guardrail or circuit breaker trips.
-4. **`generate_confluence_ops_audit_brief` (`POST`)**: Synthesizes current treasury NAV, Arena XP telemetry, and active policy limits into a Confluence Ops Audit Sign-Off Brief in both Markdown and **ADF**.
+3. **`create_jira_treasury_risk_ticket` (`CREATE`)**: Generates a Jira Cloud / JSM Incident payload formatted in valid **Atlassian Document Format (ADF)** with Teamwork Graph Confluence runbook links whenever a guardrail or circuit breaker trips.
+4. **`generate_confluence_ops_audit_brief` (`CREATE`)**: Synthesizes current treasury NAV, Arena XP telemetry, and active policy limits into a Confluence Ops Audit Sign-Off Brief in both Markdown and **ADF**.
 5. **`probe_solana_network_guard` (`GET`)**: Probes live Solana JSON-RPC (`getHealth`, `getVersion`, `getSlot`, wallet balance) to emit a deterministic release gate verdict (`SHIP_CONFIDENTLY` vs `HOLD_TREASURY_OPS`).
 ```
 
@@ -128,8 +135,10 @@ atlassian-forge, rovo, model-context-protocol, mcp, jira, confluence, nodejs, so
 
 ## Pre-Submit Checklist (Before Dec 22, 2026)
 
-- [ ] Public GitHub repo pushed with clean commit history (`README.md`, `forge/manifest.yml`, `src/`, `bin/`, `tests/`, `reports/arena-report.html`).
-- [ ] **No secrets committed** (`data/agent-keypair.json` is gitignored via `.gitignore`).
-- [ ] Unlisted YouTube / Loom 2-minute demo video uploaded and linked in Devpost.
+- [x] Public GitHub repo pushed with clean commit history (`https://github.com/Jhon-anti/solsentinel`, `forge/manifest.yml`, `src/`, `bin/`, `tests/`, `reports/arena-report.html`).
+- [x] **No secrets committed** (`data/agent-keypair.json`, `forge/src/`, and `forge/static/` are gitignored).
+- [x] Deployed to Atlassian Forge Cloud (`ari:cloud:ecosystem::app/695b8c6a-9878-4ce8-9044-a044483c7627`, `development` & `production` v2.0.0) and installed on Jira + Confluence at `https://one-atlas-pspy.atlassian.net`.
+- [ ] Optional for judges: enable Sharing / Installation Link in Developer Console (`https://developer.atlassian.com/console/myapps/695b8c6a-9878-4ce8-9044-a044483c7627/manage/distribution`).
+- [ ] Upload `solsentinel_codegeist_oobe_demo_1080p.mp4` as unlisted YouTube / Loom 2-minute demo video and link it in Devpost.
 - [ ] Confirm **Best App with Atlassian MCP** track is checked on https://codegeist2026.devpost.com/.
 - [ ] Submit well ahead of the **2026-12-22** cutoff (UTC/EST check exact countdown timer on Devpost!).

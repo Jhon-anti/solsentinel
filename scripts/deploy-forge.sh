@@ -19,6 +19,7 @@ if [ ! -x "$FORGE_BIN" ]; then
 fi
 
 export FORGE_EMAIL="${FORGE_EMAIL:-silvajhonpro1997@gmail.com}"
+export FORGE_NON_INTERACTIVE=true
 FORGE_ENV="development"
 SITE=""
 FORCE_REGISTER=0
@@ -66,6 +67,7 @@ if [ -z "${FORGE_API_TOKEN:-}" ]; then
 fi
 
 export FORGE_API_TOKEN
+"$FORGE_BIN" settings set usage-analytics false >/dev/null 2>&1 || true
 
 if [ "$FORCE_REGISTER" = "1" ] || grep -q "00000000-0000-0000-0000-000000000000" "$FORGE_DIR/manifest.yml"; then
   echo "[2/4] Registering SolSentinel Treasury Guard with Atlassian Forge..."
@@ -74,8 +76,8 @@ else
   echo "[2/4] Manifest already has a registered Forge App ID; skipping register."
 fi
 
-echo "[3/4] Deploying SolSentinel to Forge environment ($FORGE_ENV)..."
-(cd "$FORGE_DIR" && "$FORGE_BIN" deploy -e "$FORGE_ENV" --non-interactive)
+echo "[3/4] Linting & deploying SolSentinel to Forge environment ($FORGE_ENV)..."
+(cd "$FORGE_DIR" && "$FORGE_BIN" lint --non-interactive && "$FORGE_BIN" deploy -e "$FORGE_ENV" --non-interactive)
 
 if [ -n "$SITE" ]; then
   echo "[4/4] Installing/upgrading SolSentinel on Jira ($SITE)..."
