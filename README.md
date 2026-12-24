@@ -85,5 +85,6 @@ node src/atlassianMcpBridge.js
 ## Commercial Suite & Architecture Review (BEP-20 USDT)
 
 - **Enterprise Full-Stack Bundle (`200 USDT` BEP-20)**: MCPShield Team (10 seats) + A11yForge Agency (10 seats) + SIATGuard Estudio + Priority 1-Site Audit & Async Review.
-  - **Instant Web3 Checkout (BNB Smart Chain / BEP-20)**: [Pay 200 USDT on-chain](https://jhon-anti.github.io/pay/?sku=full-bundle-200&amount=200)
-  - **Contact**: [silvajhonpro1997@gmail.com](mailto:silvajhonpro1997@gmail.com)
+  - **Instant Web3 Checkout (BNB Smart Chain / BEP-20, 0% checkout fee)**: [Pay 200 USDT on-chain](https://jhon-anti.github.io/pay/?sku=full-bundle-200&amount=200)
+  - **Verified BSC Wallet (`BEP20` only)**: `0x61515a25cbb855ff66851c8699fdcaf3b5d5fc5b` (official BSC USDT contract `0x55d398326f99059fF775485246999027B3197955`, 18 decimals).
+  - **Contact**: [silvajhonpro1997@gmail.com](mailto:silvajhonpro1997@gmail.com) · [`x402` v2 Manifest](https://jhon-anti.github.io/.well-known/x402.json)
