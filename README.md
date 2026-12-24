@@ -79,3 +79,11 @@ node src/atlassianMcpBridge.js
 
 - Superteam Earn OOBE Protocol ($500 USDC, deadline `2026-12-24`): [`SUPERTEAM_OOBE_SUBMISSION.md`](SUPERTEAM_OOBE_SUBMISSION.md)
 - Atlassian Codegeist 2026 MCP Track ($120,000 / `6 x $1,500`, deadline `2026-12-22`): [`CODEGEIST_2026_MCP_SUBMISSION.md`](CODEGEIST_2026_MCP_SUBMISSION.md)
+
+---
+
+## Commercial Suite & Architecture Review (BEP-20 USDT)
+
+- **Enterprise Full-Stack Security, WCAG 2.2 AA & DeFi Risk Suite (`200 USDT` BEP-20)**: SolSentinel + MCPShield Enterprise + A11yForge Audit Pack + priority async architecture review.
+  - **Instant Web3 Checkout (BNB Smart Chain / BEP-20)**: [Pay 200 USDT on-chain](https://jhon-anti.github.io/pay/?sku=full-suite-200&amount=200)
+  - **Contact**: [silvajhonpro1997@gmail.com](mailto:silvajhonpro1997@gmail.com)
