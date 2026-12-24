@@ -84,6 +84,6 @@ node src/atlassianMcpBridge.js
 
 ## Commercial Suite & Architecture Review (BEP-20 USDT)
 
-- **Enterprise Full-Stack Security, WCAG 2.2 AA & DeFi Risk Suite (`200 USDT` BEP-20)**: SolSentinel + MCPShield Enterprise + A11yForge Audit Pack + priority async architecture review.
-  - **Instant Web3 Checkout (BNB Smart Chain / BEP-20)**: [Pay 200 USDT on-chain](https://jhon-anti.github.io/pay/?sku=full-suite-200&amount=200)
+- **Enterprise Full-Stack Bundle (`200 USDT` BEP-20)**: MCPShield Team (10 seats) + A11yForge Agency (10 seats) + SIATGuard Estudio + Priority 1-Site Audit & Async Review.
+  - **Instant Web3 Checkout (BNB Smart Chain / BEP-20)**: [Pay 200 USDT on-chain](https://jhon-anti.github.io/pay/?sku=full-bundle-200&amount=200)
   - **Contact**: [silvajhonpro1997@gmail.com](mailto:silvajhonpro1997@gmail.com)
